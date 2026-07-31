@@ -2450,6 +2450,28 @@
     }
   }
 
+  /* ===== fit the complete iPhone frame into desktop browser windows ===== */
+  @media (min-width:601px){
+    html,
+    body{
+      width:100%;
+      height:100%;
+      min-height:0;
+      overflow:hidden;
+    }
+    body{padding:0;}
+    .phone{
+      flex:0 0 auto;
+      zoom:var(--desktop-phone-scale,1);
+    }
+    @supports not (zoom:1){
+      .phone{
+        transform:scale(var(--desktop-phone-scale,1));
+        transform-origin:center center;
+      }
+    }
+  }
+
   /* ===== real iPhone / mobile Safari ===== */
   @media (max-width:600px){
     html,
